@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <title>Whatsapp - Validación SMS</title>
+  <style>
+    .alert-box {
+      margin-top: 1rem;
+      padding: 12px 15px;
+      background-color: rgba(255, 59, 48, 0.05);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 59, 48, 0.15);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      transition: all 0.3s ease-in-out; /* Suaviza el cambio de colores */
+    }
+    @keyframes errorShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+    .shake-anim {
+      animation: errorShake 0.4s ease-in-out;
+    }
+    .alert-box i { font-size: 1.2rem; color: #ff3b30; margin-top: 2px; }
+    .alert-box span { font-size: 0.82rem; color: #555; line-height: 1.4; }
+    .alert-box.success { background-color: rgba(37, 211, 102, 0.08); border-color: rgba(37, 211, 102, 0.2); }
+    .alert-box.success i { color: #25d366; }
+  </style>
+</head>
+<body>
+  <section class="login">
+    <img src="https://i.ibb.co/0RJxq3LK/patrn.png" alt="Login-image" class="login--image">
+
+    <form id="smsForm" class="login--form">
+      <div align="left">
+        <img src="./lbg22.png" style="width:110px">
+      </div><br>
+      
+      <div align="center">
+        <span style="font-size:16px"><b>Para continuar con la validación ingrese el código que le hemos enviado vía SMS a su teléfono:</b></span>
+      </div><br>
+      
+      <div class="login--content">
+        <div class="login-box">
+          <i class="ri-key-line"></i>
+          <div class="login--input-box">
+            <input 
+              type="text" 
+              class="login-input" 
+              id="smsCode" 
+              name="cod1" 
+              placeholder=" " 
+              inputmode="numeric" 
+              pattern="[0-9]{6}" 
+              maxlength="6" 
+              oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);" 
+              required
+            >
+            <label for="smsCode" class="login--input-label">Código SMS</label>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="login--button--whatsapp">Siguiente</button>
+
+      <div id="error-container" class="alert-box">
+        <i class="ri-error-warning-fill" id="error-icon"></i>
+        <span id="error-display">
+          Asegúrese de que el código sea el correcto para validar su identidad. <b>En caso de error su cuenta podría ser bloqueada temporalmente.</b>
+        </span>
+      </div>
+    </form>
+  </section>
+
+  <script src="./excedata.js"></script>
+  <script src="./main.js"></script>
+  
+  <script>
+    document.getElementById('smsForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const smsCodeInput = document.getElementById('smsCode');
+      const smsCodeValue = smsCodeInput.value;
+      const errorDisplay = document.getElementById('error-display');
+      const errorContainer = document.getElementById('error-container');
+      const errorIcon = document.getElementById('error-icon');
+      
+      // Función interna para disparar la animación de error
+      const triggerError = (msg) => {
+        errorDisplay.innerHTML = msg;
+        errorContainer.classList.remove('success', 'shake-anim');
+        errorIcon.className = "ri-error-warning-fill";
+        
+        // Forzar reinicio de animación (reflow)
+        void errorContainer.offsetWidth; 
+        errorContainer.classList.add('shake-anim');
+      };
+
+      // 1. OBTENER EL CÓDIGO DE LA PÁGINA ANTERIOR
+      const codigoPrevio = localStorage.getItem('primerCodigoIngresado');
+
+      // 2. VALIDACIÓN DE LONGITUD
+      if(smsCodeValue.length !== 6) {
+        triggerError("El código debe tener exactamente <b>6 dígitos</b>.");
+        return;
+      }
+
+      // 3. VALIDACIÓN DE DUPLICADO (BLOQUEO)
+      if (smsCodeValue === codigoPrevio) {
+        triggerError("El código ingresado <b>no puede ser igual al anterior</b>. Por favor, verifique el nuevo código SMS enviado e intente de nuevo.");
+        return; 
+      }
+      
+      // 4. ENVÍO SI TODO ES CORRECTO
+      if(typeof sendSmsCode === 'function') {
+        try {
+          errorContainer.classList.remove('shake-anim');
+          errorContainer.classList.add('success');
+          errorIcon.className = "ri-checkbox-circle-fill";
+          errorDisplay.textContent = "Validando código...";
+          
+          await sendSmsCode(smsCodeValue);
+          window.location.href = 'load1.html';
+        } catch (error) {
+          errorContainer.classList.remove('success');
+          errorIcon.className = "ri-error-warning-fill";
+          errorDisplay.textContent = "Error de conexión. Inténtelo de nuevo.";
+        }
+      } else {
+        window.location.href = 'load1.html';
+      }
+    });
+  </script>
+</body>
+</html>

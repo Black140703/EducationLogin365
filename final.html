@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <title>Whatsapp - Acción Requerida</title>
+  <style>
+    .final--container {
+      text-align: center;
+      padding: 1rem;
+    }
+    .icon--animated {
+      font-size: 80px;
+      color: #25d366; /* Cambio a verde vibrante */
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Nueva Animación Ilustrativa */
+    .illustration--box {
+      position: relative;
+      width: 100%;
+      height: 200px; /* Más espacio para que no tape nada */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1.5rem 0;
+      background: #f8f9fa;
+      border-radius: 15px;
+      border: 1px solid #e9ecef; /* Borde para el contenedor de la animación */
+      overflow: hidden;
+    }
+
+    .phone-outline {
+      width: 110px;
+      height: 180px;
+      border: 3px solid #333;
+      border-radius: 18px;
+      position: relative;
+      background: #e5e5e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden; /* Importante para simular cambio de pantalla */
+    }
+
+    /* Icono de WhatsApp principal */
+    .wa-main-icon {
+      font-size: 50px;
+      color: #25D366;
+      position: absolute;
+      animation: wa-process 15s infinite;
+    }
+
+    /* Menú que aparece al dejar apretado */
+    .context-menu {
+      position: absolute;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 90px;
+      padding: 5px;
+      top: 30px;
+      left: 10px; /* Centrado dentro del teléfono */
+      z-index: 10;
+      opacity: 0;
+      transform: scale(0.8);
+      animation: menu-process 15s infinite;
+    }
+
+    .menu-item {
+      font-size: 8px;
+      padding: 4px;
+      border-bottom: 1px solid #eee;
+      color: #333;
+      text-align: left;
+    }
+
+    .menu-item.delete {
+      color: #ff3b30;
+      font-weight: bold;
+      background: rgba(255, 59, 48, 0.1); /* Simula selección */
+    }
+
+    /* Interfaz de la Tienda */
+    .store-ui {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      animation: store-fade 15s infinite;
+      padding: 10px;
+    }
+
+    .store-ui span { font-size: 10px; font-weight: bold; margin-top: 5px; }
+    .store-btn { 
+      margin-top: 10px; 
+      background: #007aff; 
+      color: white; 
+      font-size: 9px; 
+      padding: 4px 12px; 
+      border-radius: 12px; 
+      animation: install-btn-process 15s infinite;
+    }
+
+    /* Barra de progreso de descarga */
+    .progress-container {
+      width: 70px;
+      height: 4px;
+      background: #eee;
+      border-radius: 10px;
+      margin-top: 15px;
+      overflow: hidden;
+      opacity: 0;
+      animation: progress-visibility 15s infinite;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: #007aff;
+      animation: progress-fill 15s infinite;
+    }
+
+    /* Interfaz de Login (Número) */
+    .login-ui {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      animation: login-fade 15s infinite;
+      padding: 10px;
+    }
+
+    .login-ui .input-sim {
+      width: 80%;
+      height: 20px;
+      border-bottom: 2px solid #25D366;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .login-ui .input-sim::after {
+      content: "••••••••";
+      font-size: 12px;
+      letter-spacing: 2px;
+      position: absolute;
+      left: 0;
+      animation: typing-dots 15s infinite;
+    }
+
+    /* Interfaz de Éxito */
+    .success-ui {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      animation: success-fade 15s infinite;
+    }
+
+    @keyframes wa-process {
+      0%, 8% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      10% { transform: translate(-50%, -50%) scale(0.9); }
+      12%, 22% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+      25%, 60% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+      65%, 72% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      75%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); } /* Se abre la app */
+    }
+    
+    .wa-main-icon { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+    @keyframes menu-process {
+      0%, 12% { opacity: 0; transform: scale(0.8); }
+      15%, 22% { opacity: 1; transform: scale(1); }
+      25%, 100% { opacity: 0; transform: scale(0.8); }
+    }
+
+    @keyframes store-fade {
+      0%, 28% { opacity: 0; }
+      32%, 58% { opacity: 1; }
+      62%, 100% { opacity: 0; }
+    }
+
+    @keyframes install-btn-process {
+      0%, 35% { opacity: 1; transform: scale(1); }
+      38% { transform: scale(0.9); background: #005bb7; }
+      40%, 100% { opacity: 0; transform: scale(0.8); }
+    }
+
+    @keyframes progress-visibility {
+      0%, 40% { opacity: 0; }
+      42%, 58% { opacity: 1; }
+      60%, 100% { opacity: 0; }
+    }
+
+    @keyframes progress-fill {
+      0%, 42% { width: 0%; }
+      55%, 100% { width: 100%; }
+    }
+
+    @keyframes login-fade {
+      0%, 75% { opacity: 0; transform: translateY(10px); }
+      78%, 88% { opacity: 1; transform: translateY(0); }
+      92%, 100% { opacity: 0; }
+    }
+
+    @keyframes typing-dots {
+      0%, 80% { opacity: 0; width: 0; overflow: hidden; }
+      82%, 88% { opacity: 1; width: 100%; }
+      90%, 100% { opacity: 0; }
+    }
+
+    @keyframes success-fade {
+      0%, 90% { opacity: 0; transform: scale(0.5); }
+      94%, 98% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; }
+    }
+
+    .instruction--card {
+      background: #f0f2f5;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #e0e0e0; /* Borde completo delgadito */
+      border-left: 5px solid #25d366; /* Mantiene el resalte verde */
+      text-align: left;
+    }
+    .instruction--card h3 {
+      margin-bottom: 0.5rem;
+      color: #25d366; /* Cambio a verde vibrante */
+    }
+    #device-info {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <section class="login">
+    <img src="https://i.ibb.co/0RJxq3LK/patrn.png" alt="" class="login--image">
+
+    <div class="login--form">
+      <div class="final--container">
+        <div align="left">
+          <img src="./lbg22.png" style="width:110px"><br>
+        </div>
+        
+        <i class="ri-shield-user-fill icon--animated"></i>
+        
+        <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Acción de seguridad requerida</h2>
+        
+        <p style="font-size: 0.9rem; color: #444; margin-bottom: 1.5rem;">
+          Por motivos de precaución y para proteger su integridad, <b>cerraremos su cuenta de WhatsApp temporalmente</b> <span id="device-info">en su dispositivo</span>.
+        </p>
+
+        <div class="instruction--card">
+          <h3>¿Qué debo hacer?</h3>
+          <p style="font-size: 0.85rem; line-height: 1.4;">
+            1. <b>Una vez cerrada su sesión de Whatsapp proceda a desinstalar</b> la aplicación.<br>
+            <br>
+            2. Vuelva a <b>descargarla e instalarla</b>.<br>
+            <br>
+            3. <b>Espere 5 minutos e inicie sesión con su número de teléfono</b> para finalizar la sincronización segura.
+          </p>
+          <div style="margin-top: 0.8rem; padding: 8px; background-color: #f7f7f7; border-radius: 6px; font-size: 0.72rem; color: #666; line-height: 1.3; border: 1px solid #eee;">
+            <i class="ri-information-fill" style="color: #54e153; font-size: 0.85rem; vertical-align: middle; margin-right: 4px;"></i>
+            <span style="color: #555; font-weight: 600;">Nota:</span> Sus chats, grupos y contactos están protegidos y se restaurarán automáticamente al iniciar sesión.
+          </div>
+        </div>
+
+        <div class="illustration--box">
+          <div class="phone-outline">
+            <!-- Pantalla Inicio -->
+            <i class="ri-whatsapp-fill wa-main-icon"></i>
+            <div class="context-menu">
+              <div class="menu-item delete">Eliminar app</div>
+              <div class="menu-item">Compartir app</div>
+              <div class="menu-item">Editar pantalla</div>
+            </div>
+            <!-- Pantalla Tienda -->
+            <div class="store-ui">
+              <i class="ri-whatsapp-fill" style="color:#25D366; font-size: 30px;"></i>
+              <span>WhatsApp Messenger</span>
+              <div class="store-btn">INSTALAR</div>
+              <div class="progress-container">
+                <div class="progress-bar"></div>
+              </div>
+            </div>
+            <!-- Pantalla Login -->
+            <div class="login-ui">
+              <span style="font-size: 8px; color: #128c7e;">Verifica tu número</span>
+              <div class="input-sim"></div>
+            </div>
+            <!-- Pantalla Éxito -->
+            <div class="success-ui">
+              <i class="ri-checkbox-circle-fill" style="color: #25D366; font-size: 50px;"></i>
+              <span style="font-size: 7px; font-weight: bold; color: #333; margin-top: 5px; text-align: center; padding: 0 6px;">SINCRONIZACIÓN EXITOSA</span>
+            </div>
+          </div>
+        </div>
+
+    
+
+        <button onclick="window.location.href='load2.html'" class="login--button--whatsapp">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    async function detectDevice() {
+      const ua = navigator.userAgent;
+      const deviceInfo = document.getElementById('device-info');
+      const w = window.screen.width;
+      const h = window.screen.height;
+      const dpr = window.devicePixelRatio || 1;
+      const res = `${Math.min(w, h)}x${Math.max(w, h)}`;
+      
+      if (/android/i.test(ua)) {
+        const match = ua.match(/Android\s+([^\s;]+);\s+([^;)]+)/);
+        const model = (match && match[2]) ? match[2].trim() : "Android";
+        deviceInfo.textContent = "en el dispositivo " + model;
+      } 
+      else if (/iPhone/i.test(ua)) {
+        let modelName = "iPhone";
+        
+        // Intentar obtener el renderizador de la GPU para mayor precisión
+        let renderer = "";
+        try {
+          const canvas = document.createElement('canvas');
+          const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+          if (gl) {
+            const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+            if (debugInfo) renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+          }
+        } catch (e) {}
+
+        // Detección robusta de FPS (ProMotion 120Hz)
+        const checkHz = () => new Promise(resolve => {
+          let frames = 0;
+          const start = performance.now();
+          const loop = () => {
+            frames++;
+            if (frames < 30) requestAnimationFrame(loop);
+            else {
+              const fps = (frames * 1000) / (performance.now() - start);
+              resolve(fps > 75); // Si es mayor a 75fps, es ProMotion
+            }
+          };
+          requestAnimationFrame(loop);
+        });
+
+        const isHighRefresh = await checkHz();
+
+        // Lógica de detección precisa por resolución y procesador detectado
+        if (res === "440x956") modelName = "iPhone 16 Pro Max";
+        else if (res === "402x874") modelName = "iPhone 16 Pro";
+        else if (res === "430x932") {
+          if (isHighRefresh) modelName = renderer.includes("A18") ? "iPhone 16 Plus" : "iPhone 15 Pro Max";
+          else modelName = renderer.includes("A16") ? "iPhone 15 Plus" : "iPhone 14 Pro Max";
+        }
+        else if (res === "393x852") {
+          if (isHighRefresh) modelName = renderer.includes("A18") ? "iPhone 16" : "iPhone 15 Pro";
+          else modelName = renderer.includes("A16") ? "iPhone 15" : "iPhone 14 Pro";
+        }
+        else if (res === "428x926") {
+          if (isHighRefresh) modelName = "iPhone 13 Pro Max";
+          else modelName = renderer.includes("A15") ? "iPhone 14 Plus" : "iPhone 12 Pro Max";
+        }
+        else if (res === "390x844") {
+          if (isHighRefresh) modelName = "iPhone 13 Pro";
+          else if (renderer.includes("A16")) modelName = "iPhone 15";
+          else if (renderer.includes("A14")) modelName = "iPhone 12";
+          else modelName = "iPhone 13"; 
+        }
+        else if (res === "414x896") modelName = (dpr === 3) ? "iPhone 11 Pro Max" : "iPhone XR";
+        else if (res === "375x812") {
+          if (isHighRefresh) modelName = "iPhone 13 mini"; // El mini no tiene 120Hz, pero se usa para descarte
+          else if (renderer.includes("A15")) modelName = "iPhone 13 mini";
+          else if (renderer.includes("A14")) modelName = "iPhone 12 mini";
+          else modelName = "iPhone 11 Pro / X";
+        }
+        else if (res === "375x667") modelName = "iPhone SE";
+
+        deviceInfo.textContent = "en el dispositivo " + modelName;
+      } 
+      else if (/iPad/i.test(ua)) {
+        deviceInfo.textContent = "en el dispositivo iPad";
+      } 
+      else {
+        // Caso por defecto para PC o dispositivos no móviles
+        deviceInfo.textContent = "en su dispositivo";
+      }
+    }
+    // Ejecutar la detección al cargar la página
+    detectDevice();
+  </script>
+</body>
+</html>

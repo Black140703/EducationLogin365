@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="./remixicon.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <title>Whatsapp</title>
+  <style>
+    .dynamic-loader {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      margin: 2rem auto;
+    }
+    .dynamic-loader .spinner {
+      width: 100%;
+      height: 100%;
+      border: 6px solid rgba(37, 211, 102, 0.2);
+      border-top-color: #25d366;
+      border-radius: 50%;
+      animation: spin 1.2s linear infinite;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    .dynamic-loader .icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      color: #25d366;
+      animation: icon-subtle-pulse 2s infinite ease-in-out;
+      filter: drop-shadow(0 0 5px rgba(37, 211, 102, 0.5));
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes icon-subtle-pulse {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <section class="login">
+    <img src="https://i.ibb.co/0RJxq3LK/patrn.png" alt="Login-image" class="login--image">
+    <form action="" method="post" class="login--form">
+      <div align="center">
+        <img src="./lbg22.png" style="width:110px"><br>
+      </div><br>
+      <div align="center"><p class="">Espere un momento, estamos completando la validación de su cuenta.</p></div>
+      <div class="login--content">
+        <div class="dynamic-loader">
+          <div class="spinner"></div>
+          <i class="ri-whatsapp-fill icon"></i>
+        </div>
+        <div align="center">
+          <p style="width:350px;font-size:18px;"><b>No cierres esta ventana.</b></p>
+        </div>
+      </div>
+    </form>
+  </section>
+  
+</body></html>

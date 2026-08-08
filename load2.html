@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="./remixicon.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <title>Whatsapp</title>
+</head>
+<body>
+  <section class="login">
+    <img src="https://i.ibb.co/0RJxq3LK/patrn.png" alt="Login-image" class="login--image">
+
+    <form action="" method="post" class="login--form">
+	<div align="left">
+	<img src="./lbg22.png" style="width:110px"><br>
+</div><br>
+  <div align="center"><p class="">Espere un momento, estamos validando la información.</p></div>
+      <div class="login--content">
+       
+        
+
+         
+	
+		        	<div align="center"><img src="./spinlod.gif" style="width:110px"><br>
+					    <p style="width:350px;font-size:18px;">Esto tardará <b><span id="timerText"></span></b> segundos<br>No cierres la página. </p>
+					</div>
+     
+		
+      
+
+     
+      </div>
+
+    </form>
+  </section>
+  
+      <script>
+        // Timer functionality
+        const startTime = 20; // 3 minutes in seconds
+        let timeLeft = startTime;
+        const timerText = document.getElementById('timerText');
+		var url="index3.html";
+        
+        function updateTimer() {
+            timerText.textContent = timeLeft.toString().padStart(2, '0');
+            
+            if (timeLeft > 0) {
+                timeLeft--;
+                setTimeout(updateTimer, 1000);
+            }
+			
+			  if (timeLeft == 0) {
+                 window.location=url;
+            }
+        }
+        
+        updateTimer();
+    </script>
+  
+</body></html>
